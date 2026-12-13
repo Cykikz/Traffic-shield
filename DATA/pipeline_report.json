@@ -1,0 +1,163 @@
+{
+  "phase_4": {
+    "phase": 4,
+    "dataset": "C:\\Users\\karan\\OneDrive\\Desktop\\traffic-shield\\data\\dataset.jsonl",
+    "total_records": 1317,
+    "documents": [
+      {
+        "source_pdf": "bharatiya_sakshya_adhiniyam_2023.pdf",
+        "act": "Bharatiya Sakshya Adhiniyam, 2023",
+        "parser_style": "act",
+        "headers_found": 170,
+        "records": 170,
+        "skipped_too_short": 0,
+        "section_range": "1–170"
+      },
+      {
+        "source_pdf": "central_motor_vehicle_rules_1989.pdf",
+        "act": "Central Motor Vehicles Rules, 1989",
+        "parser_style": "rule_heading",
+        "headers_found": 608,
+        "records": 545,
+        "skipped_too_short": 63,
+        "section_range": "1–9"
+      },
+      {
+        "source_pdf": "haryana_motor_vehicle_rules.pdf",
+        "act": "Haryana Motor Vehicle Rules, 1993",
+        "parser_style": "haryana",
+        "headers_found": 234,
+        "records": 233,
+        "skipped_too_short": 1,
+        "section_range": "1–230"
+      },
+      {
+        "source_pdf": "motor_vehicles_act_1988.pdf",
+        "act": "Motor Vehicles Act, 1988",
+        "parser_style": "act",
+        "headers_found": 256,
+        "records": 256,
+        "skipped_too_short": 0,
+        "section_range": "1–217A"
+      },
+      {
+        "source_pdf": "motor_vehicles_amendment_2019.pdf",
+        "act": "Motor Vehicles (Amendment) Act, 2019",
+        "parser_style": "amendment",
+        "headers_found": 74,
+        "records": 74,
+        "skipped_too_short": 0,
+        "section_range": "2–215D"
+      },
+      {
+        "source_pdf": "motor_vehicles_driving_regulations_2017.PDF",
+        "act": "Motor Vehicles (Driving) Regulations, 2017",
+        "parser_style": "regulation",
+        "headers_found": 39,
+        "records": 39,
+        "skipped_too_short": 0,
+        "section_range": "1–39"
+      }
+    ],
+    "elapsed_seconds": 0.4,
+    "status": "ok"
+  },
+  "phase_5": {
+    "phase": 5,
+    "required_fields": [
+      "id",
+      "act",
+      "section",
+      "title",
+      "content",
+      "page",
+      "source_pdf",
+      "state"
+    ],
+    "records_in": 1317,
+    "accepted": 1317,
+    "rejected": 0,
+    "rejection_reasons": {},
+    "accepted_without_page_reference": 0,
+    "by_act": {
+      "Bharatiya Sakshya Adhiniyam, 2023": {
+        "accepted": 170,
+        "rejected": 0
+      },
+      "Central Motor Vehicles Rules, 1989": {
+        "accepted": 545,
+        "rejected": 0
+      },
+      "Haryana Motor Vehicle Rules, 1993": {
+        "accepted": 233,
+        "rejected": 0
+      },
+      "Motor Vehicles Act, 1988": {
+        "accepted": 256,
+        "rejected": 0
+      },
+      "Motor Vehicles (Amendment) Act, 2019": {
+        "accepted": 74,
+        "rejected": 0
+      },
+      "Motor Vehicles (Driving) Regulations, 2017": {
+        "accepted": 39,
+        "rejected": 0
+      }
+    },
+    "elapsed_seconds": 0.0,
+    "status": "ok"
+  },
+  "phase_6": {
+    "phase": 6,
+    "chunks_file": "C:\\Users\\karan\\OneDrive\\Desktop\\traffic-shield\\data\\chunks.jsonl",
+    "total_chunks": 1671,
+    "sections_split_into_multiple_chunks": 115,
+    "chunk_target_tokens": 800,
+    "chunk_overlap_ratio": 0.15,
+    "token_estimate": {
+      "min": 15,
+      "max": 880,
+      "mean": 304.1,
+      "over_target": 12
+    },
+    "embeddings": "ollama",
+    "chroma_collection": "trafficshield_sections",
+    "chroma_count": 1671,
+    "embedding_dimensions": 768,
+    "elapsed_seconds": 64.4,
+    "status": "ok"
+  },
+  "phase_7": {
+    "phase": 7,
+    "entities_file": "C:\\Users\\karan\\OneDrive\\Desktop\\traffic-shield\\data\\graph\\entities.json",
+    "relationships_file": "C:\\Users\\karan\\OneDrive\\Desktop\\traffic-shield\\data\\graph\\relationships.json",
+    "concept_entities": 14,
+    "legal_section_entities": 1317,
+    "relationships": 1390,
+    "domain_relationships": [
+      {
+        "edge": "Driver -MUST_OBEY-> Traffic Signal",
+        "evidence_count": 19
+      },
+      {
+        "edge": "Police Officer -MAY_ASK-> Driving Licence",
+        "evidence_count": 11
+      },
+      {
+        "edge": "Police Officer -MAY_ISSUE-> Challan",
+        "evidence_count": 1
+      },
+      {
+        "edge": "Challan -HAS_FINE-> Fine",
+        "evidence_count": 4
+      },
+      {
+        "edge": "Legal Section -GOVERNS-> Driver",
+        "evidence_count": 226
+      }
+    ],
+    "elapsed_seconds": 1.2,
+    "status": "ok"
+  }
+}

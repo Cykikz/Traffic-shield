@@ -1,0 +1,34 @@
+# Secrets — never commit
+.env
+
+# Personal notes — kept locally, not committed
+/docs/
+
+# Generated data (rebuildable via data_pipeline / Phase 6)
+chroma_data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Transient local-run service logs (evaluation/run_eval.py's own output,
+# evaluation/run_log.txt, is kept — these are just uvicorn/ollama stdout
+# from running services locally, not a deliverable)
+evaluation/_svc_*.log
+evaluation/_ollama.log
+
+# LLMOps runtime data — citizen feedback (user data, never committed) and the
+# per-question detail of scheduled eval runs (eval_history.jsonl IS committed:
+# it is the quality trend over time).
+feedback/
+evaluation/scheduled_runs/
+evaluation/feedback_candidates.json
